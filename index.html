@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>BRG LIVE BAR</title>
+<!--SEP <svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg> -->
+<style>
+  @font-face { font-family: "G"; src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url(fonts/georgiaz.ttf); }
+  @font-face { font-family: "B"; src: local("Bahnschrift"), url(fonts/bahnschrift.ttf); font-weight: 300 700; }
+  * { box-sizing: border-box; font-family: "B", "Segoe UI", Tahoma, Arial, sans-serif; }
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
+  #stage { position: absolute; left: 0; top: 0; width: 1040px; height: 196px; }
+
+  .frame {
+    position: absolute; left: 10px; right: 10px; top: 44px; height: 146px;
+    border-radius: 26px;
+    background:
+      radial-gradient(520px 140px at 50% 0%, rgba(154, 114, 255, 0.24), transparent 72%),
+      linear-gradient(180deg, rgba(24, 12, 44, 0.96) 0%, rgba(11, 6, 22, 0.98) 100%);
+    border: 1.5px solid rgba(176, 146, 245, 0.42);
+    box-shadow:
+      0 12px 32px rgba(4, 2, 10, 0.72),
+      inset 0 1px 0 rgba(235, 222, 255, 0.22);
+  }
+  .frame::before {
+    content: ""; position: absolute; inset: 6px; border-radius: 20px;
+    border: 1px solid rgba(152, 122, 224, 0.22); pointer-events: none;
+  }
+
+  .sweep {
+    position: absolute; top: 44px; left: 26px; width: 240px; height: 2px; z-index: 3;
+    background: linear-gradient(90deg, transparent, #eadfff, #a97bff, transparent);
+    animation: sweep 5.5s linear infinite;
+  }
+  @keyframes sweep {
+    from { transform: translate3d(-260px, 0, 0); }
+    to { transform: translate3d(1040px, 0, 0); }
+  }
+
+  .main-row {
+    position: absolute; left: 10px; right: 10px; top: 44px; height: 84px;
+    display: flex; align-items: center; z-index: 2; color: #e8e0f7;
+  }
+  .wing {
+    flex: 1 1 0; display: flex; align-items: center; justify-content: space-evenly;
+    gap: 14px; min-width: 0; padding: 0 24px;
+  }
+  .info { display: flex; flex-direction: column; align-items: center; white-space: nowrap; min-width: 0; }
+  .label {
+    font-size: 12px; font-weight: 700; letter-spacing: 5px;
+    color: #9e88cf; margin-bottom: 3px; text-transform: uppercase;
+  }
+  .value { font-size: 27px; font-weight: 700; letter-spacing: 1px; color: #f3eeff; }
+  #timer, #likeNum { font-variant-numeric: tabular-nums; }
+  .value.swap { animation: swapPop .35s ease-out; }
+  @keyframes swapPop {
+    0% { opacity: .25; transform: translateY(-4px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .heart { display: inline-block; color: #ff4f86; filter: drop-shadow(0 0 6px rgba(255, 79, 134, 0.45)); }
+  .heart.beat { animation: beat .65s ease-out; }
+  @keyframes beat { 35% { transform: scale(1.45); } }
+
+  .div {
+    width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg);
+    background: linear-gradient(135deg, #e2d5ff, #7c5cc4); flex: 0 0 auto; opacity: .85;
+  }
+
+  .medal { flex: 0 0 210px; position: relative; height: 84px; }
+  .glow {
+    position: absolute; left: 50%; top: -58px; width: 158px; height: 158px; margin-left: -79px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(154, 114, 255, 0.34), rgba(105, 68, 198, 0.08) 55%, transparent 72%);
+    animation: pulse 3.2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    50% { opacity: .5; transform: scale(1.07); }
+  }
+  .ring {
+    position: absolute; left: 50%; top: -44px; width: 124px; height: 124px; margin-left: -62px;
+    border-radius: 50%; padding: 4px;
+    background: conic-gradient(from 25deg, #331d5c, #efe7ff, #744fd4, #251247, #b99ef5, #4d2f8a, #331d5c);
+    box-shadow: 0 0 20px rgba(145, 108, 240, 0.48), 0 8px 18px rgba(0, 0, 0, 0.65);
+  }
+  .ring img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    filter: brightness(1.08) contrast(1.04); background: #0b0613;
+  }
+  .name {
+    position: absolute; left: 0; right: 0; top: 48px; text-align: center;
+    font-family: "G"; font-style: italic; font-size: 38px; line-height: 1; letter-spacing: 2px;
+    color: #efe8ff;
+    text-shadow: 0 3px 0 #16092b, 0 0 14px rgba(155, 118, 245, 0.65);
+  }
+
+  .msg-row {
+    position: absolute; left: 42px; right: 42px; top: 134px; height: 42px;
+    display: flex; align-items: center; overflow: hidden; z-index: 2; border-radius: 12px;
+    background: linear-gradient(90deg, transparent, rgba(126, 74, 224, 0.24) 16%, rgba(126, 74, 224, 0.24) 84%, transparent);
+    border-top: 1px solid rgba(182, 152, 248, 0.26);
+    border-bottom: 1px solid rgba(182, 152, 248, 0.26);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .track {
+    display: flex; align-items: center; width: max-content; white-space: nowrap;
+    font-size: 20px; font-weight: 600; color: #dfd4f5;
+    animation: move 40s linear infinite; will-change: transform;
+  }
+  .track > span { margin: 0 24px; direction: rtl; unicode-bidi: isolate; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
+  .track > span.acc { direction: ltr; display: inline-flex; align-items: center; }
+  .sep { width: 13px; height: 13px; fill: #7f61c2; flex: 0 0 auto; }
+  .sep .in { fill: #efe7ff; }
+  .ic { width: 22px; height: 22px; margin-right: 10px; fill: #b8a0eb; }
+  .muted { opacity: .68; margin-right: 8px; }
+  .hl {
+    font-weight: 800; color: #ffffff; padding: 1px 6px;
+    background: linear-gradient(90deg, #563699, #7e59cc); border-radius: 6px;
+  }
+  @keyframes move {
+    from { transform: translate3d(-50%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-tt" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></symbol>
+  <symbol id="i-dc" viewBox="0 0 640 512"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c19.6-7.8 34.7-22.9 42.6-42.6 11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+  <symbol id="i-sc" viewBox="0 0 512 512"><path d="M510.846 392.673c-5.211 12.157-27.239 21.089-67.36 27.318-2.064 2.786-3.775 14.686-6.507 23.956-1.625 5.566-5.623 8.869-12.128 8.869l-.297-.005c-9.395 0-19.203-4.323-38.852-4.323-26.521 0-35.662 6.043-56.254 20.588-21.832 15.438-42.771 28.764-74.027 27.399-31.646 2.334-58.025-16.908-72.871-27.404-20.714-14.643-29.828-20.582-56.241-20.582-18.864 0-30.736 4.72-38.852 4.72-8.073 0-11.213-4.922-12.422-9.040-2.703-9.189-4.404-21.263-6.523-24.13-20.679-3.209-67.31-11.344-68.498-32.15a10.627 10.627 0 0 1 8.877-11.069c69.583-11.455 100.924-82.901 102.227-85.934.074-.176.155-.344.237-.515 3.713-7.537 4.544-13.849 2.463-18.753-5.05-11.896-26.872-16.164-36.053-19.796-23.715-9.366-27.015-20.128-25.612-27.504 2.437-12.836 21.725-20.735 33.002-15.453 8.919 4.181 16.843 6.297 23.547 6.297 5.022 0 8.212-1.204 9.96-2.171-2.043-35.936-7.101-87.29 5.687-115.969C158.122 21.304 229.705 15.42 250.826 15.42c.944 0 9.141-.089 10.11-.089 52.148 0 102.254 26.78 126.723 81.643 12.777 28.65 7.749 79.792 5.695 116.009 1.582.872 4.357 1.942 8.599 2.139 6.397-.286 13.815-2.389 22.069-6.257 6.085-2.846 14.406-2.461 20.48.058l.029.01c9.476 3.385 15.439 10.215 15.589 17.87.184 9.747-8.522 18.165-25.878 25.018-2.118.835-4.694 1.655-7.434 2.525-9.797 3.106-24.6 7.805-28.616 17.271-2.079 4.904-1.256 11.211 2.46 18.748.087.168.166.342.239.515 1.301 3.03 32.615 74.46 102.23 85.934 6.427 1.058 11.163 7.877 7.725 15.859z"/></symbol>
+</defs></svg>
+
+<div id="stage">
+  <div class="frame"></div>
+  <div class="sweep"></div>
+  <div class="main-row">
+    <div class="wing" data-fit>
+      <div class="info"><span class="label">TIME</span><span class="value" id="timer">00:00:00</span></div>
+      <span class="div"></span>
+      <div class="info"><span class="label">CONTENT</span><span class="value"><span id="game">GAMING</span></span></div>
+    </div>
+    <div class="medal">
+      <div class="glow"></div>
+      <div class="ring"><img src="logo.png" alt=""></div>
+      <div class="name">BRG</div>
+    </div>
+    <div class="wing">
+      <div class="info"><span class="label" id="goalLabel">GOAL</span><span class="value" id="goalValue">100K LIKE</span></div>
+    </div>
+  </div>
+  <div class="msg-row"><div class="track">
+    <span>حياكم الله في البث — <span class="hl">لا تنسون اللايك والفولو</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
+    <span>الدعم والطلبات عبر التذكرة — <span class="hl">حياكم الله</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
+    <span class="acc"><svg class="ic tt"><use href="#i-tt"/></svg><span class="muted">TikTok</span>@qxmb</span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
+  </div></div>
+</div>
+
+<script>window.BAR = {"port": 8799, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261206235426", "key": "brg"};
+/* bar-engine.js - the shared engine of every live bar. Do NOT edit it per client.
+   build.py inlines it into bar.html, so the bar stays one self-contained file.
+
+   What the skin (bar.template.html) must have:
+     #stage        the design box; its CSS width/height = the design size (e.g. 1040 x 196)
+     #timer        live time
+     #game         game name
+     #goalLabel    "GOAL" -> "LIKE"
+     #goalValue    goal text -> heart + live likes (heart = <span class="heart">, colour it in CSS)
+   Optional:
+     .track        every moving strip (the messages placeholder goes inside one). Animate it in CSS with
+                   @keyframes move { from {transform:translate3d(-50%,0,0)} to {transform:translate3d(0,0,0)} }
+     [data-fit]    a row whose .value texts shrink when a long game name does not fit
+                   (data-fit-max / data-fit-min = font sizes, default 25 / 15)
+     .swap / .beat classes are added on game change / new likes, animate them in CSS if you want.
+   Handled here, never in the skin: keep-alive video, auto-reload, ticker, timer, likes, game, fit.
+*/
+(function () {
+  const C = window.BAR;                     // {port, topic, goal, build, key} written by build.py
+  const $ = (id) => document.getElementById(id);
+
+  // keep-alive: LIVE Studio's browser slows CSS animations while the PC is idle unless a video plays
+  const ka = document.createElement('video');
+  ka.src = 'keepalive.mp4'; ka.autoplay = ka.muted = ka.loop = ka.playsInline = true;
+  ka.style.cssText = 'position:absolute;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none';
+  document.body.prepend(ka);
+  setInterval(() => { if (ka.paused) ka.play().catch(() => { }); }, 3000);
+
+  // ticker: repeat until one copy is wider than the row, then slide one copy at a steady 45 px/s
+  const SPEED = 45;
+  function buildTicker(t) {
+    const one = t.innerHTML, row = t.parentElement.clientWidth;
+    let html = one; t.innerHTML = html;
+    while (t.scrollWidth < row + 80) { html += one; t.innerHTML = html; }
+    const w = t.scrollWidth;
+    t.innerHTML = html + html;
+    t.style.animationDuration = (w / SPEED).toFixed(2) + 's';
+  }
+  document.fonts.ready.then(() => document.querySelectorAll('.track').forEach(buildTicker));
+
+  const q = new URLSearchParams(location.search);
+  const GOAL_TEXT = (q.get('goal') || C.goal).toUpperCase();
+  const goalLabel = $('goalLabel'), goalValue = $('goalValue');
+  goalValue.textContent = GOAL_TEXT;
+
+  // timer: from when the page opened in this LIVE Studio session, or the real live start
+  let start = Date.now(), timerKeyed = false;
+  function keepTimer(studioStarted) {
+    if (timerKeyed || !studioStarted) return;
+    timerKeyed = true;
+    const pre = C.key + '-live-start:', key = pre + studioStarted;
+    try {
+      const saved = Number(localStorage.getItem(key));
+      if (saved && saved <= Date.now()) start = saved; else localStorage.setItem(key, String(start));
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith(pre) && k !== key) localStorage.removeItem(k);
+      }
+    } catch (e) { }
+  }
+  const timer = $('timer'), two = (n) => String(n).padStart(2, '0');
+  function tick() {
+    const s = Math.max(0, Math.floor((Date.now() - start) / 1000));
+    timer.textContent = two(Math.floor(s / 3600)) + ':' + two(Math.floor((s % 3600) / 60)) + ':' + two(s % 60);
+  }
+  tick(); setInterval(tick, 250);
+
+  // long game names: shrink the row's values until it fits
+  const fitRows = [...document.querySelectorAll('[data-fit]')];
+  function fitRow() {
+    fitRows.forEach((row) => {
+      const vals = [...row.querySelectorAll('.value')], max = +row.dataset.fitMax || 25, min = +row.dataset.fitMin || 15;
+      vals.forEach((v) => (v.style.fontSize = ''));
+      for (let s = max; s >= min && row.scrollWidth > row.clientWidth; s--) vals.forEach((v) => (v.style.fontSize = s + 'px'));
+    });
+  }
+
+  // helper on the PC (game + likes), ntfy relay as fallback (game only)
+  const HELPER = ['localhost', '127.0.0.1'].includes(location.hostname) && location.port == C.port
+    ? '/game.json' : 'http://127.0.0.1:' + C.port + '/game.json';
+  const RELAY = 'https://ntfy.sh/' + C.topic + '/json?poll=1&since=latest';
+  async function fromHelper() { const r = await fetch(HELPER, { cache: 'no-store' }); return r.ok ? await r.json() : null; }
+  async function fromRelay() {
+    const r = await fetch(RELAY, { cache: 'no-store' });
+    if (!r.ok) return null;
+    const lines = (await r.text()).trim().split('\n').filter(Boolean);
+    return lines.length ? (JSON.parse(lines[lines.length - 1]).message || '').trim() : null;
+  }
+
+  // GOAL until live likes arrive, then LIKE + counting number
+  let shownLikes = null, displayed = 0, anim = 0;
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const beat = (h) => { h.classList.remove('beat'); void h.offsetWidth; h.classList.add('beat'); };
+  function showGoal() {
+    if (shownLikes === null) return;
+    shownLikes = null; displayed = 0; clearInterval(anim);
+    goalLabel.textContent = 'GOAL'; goalValue.textContent = GOAL_TEXT; fitRow();
+  }
+  function showLikes(target) {
+    if (shownLikes === null) {
+      goalLabel.textContent = 'LIKE';
+      goalValue.innerHTML = '<span class="heart">♥</span> <span id="likeNum">0</span>';
+      shownLikes = 0; fitRow();
+    }
+    if (target === shownLikes) return;
+    const num = $('likeNum'), first = shownLikes === 0, from = displayed, t0 = Date.now(), dur = first ? 1200 : 1600;
+    shownLikes = target; clearInterval(anim);
+    anim = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      displayed = from + (target - from) * e; num.textContent = fmt(displayed);
+      if (k >= 1) clearInterval(anim);
+    }, 50);
+    beat(goalValue.querySelector('.heart'));
+  }
+  setInterval(() => {
+    const h = goalValue.querySelector('.heart');
+    if (h && shownLikes !== null && displayed < shownLikes) beat(h);
+  }, 2500);
+
+  const gameEl = $('game');
+  function setGame(text) {
+    if (!text || gameEl.textContent === text) return;
+    gameEl.textContent = text; gameEl.classList.remove('swap'); void gameEl.offsetWidth; gameEl.classList.add('swap'); fitRow();
+  }
+  async function update() {
+    let text = null;
+    try {
+      const d = await fromHelper();
+      if (d) {
+        text = d.text; keepTimer(d.studioStarted);
+        if (d.liveStart) { const ls = Date.parse(d.liveStart); if (ls && ls <= Date.now()) start = ls; }
+        if (typeof d.likes === 'number') showLikes(d.likes); else showGoal();
+      }
+    } catch (e) { }
+    if (!text) { try { text = await fromRelay(); } catch (e) { } }
+    setGame(text);
+  }
+  update(); setInterval(update, 2000);
+
+  // auto-reload when build.py writes a new bar-version.txt (LIVE Studio never reloads by itself)
+  setInterval(async () => {
+    try {
+      const r = await fetch('bar-version.txt', { cache: 'no-store' });
+      if (r.ok) { const v = (await r.text()).trim(); if (v && v !== C.build) location.reload(); }
+    } catch (e) { }
+  }, 5000);
+
+  // scale the design box into whatever size the source is, centred
+  const stage = $('stage'), W = stage.offsetWidth, H = stage.offsetHeight;
+  function fit() {
+    const s = Math.min(innerWidth / W, innerHeight / H);
+    stage.style.transform = 'translate(' + ((innerWidth - W * s) / 2) + 'px,' + ((innerHeight - H * s) / 2) + 'px) scale(' + s + ')';
+  }
+  stage.style.transformOrigin = '0 0';
+  addEventListener('resize', fit); fit(); fitRow();
+})();</script>
+</body>
+</html>
