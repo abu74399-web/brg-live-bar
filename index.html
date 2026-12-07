@@ -11,25 +11,44 @@
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
   #stage { position: absolute; left: 0; top: 0; width: 1040px; height: 196px; }
 
+  .top-badge {
+    position: absolute; left: 18px; top: 6px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 4px 12px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(22, 24, 30, 0.96), rgba(11, 12, 16, 0.98));
+    border: 1px solid rgba(190, 198, 214, 0.34);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+    direction: ltr; user-select: none;
+  }
+  .age-pill {
+    font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
+    color: #fff; background: #9c2b38;
+    padding: 1px 7px; border-radius: 999px;
+  }
+  .warn-text {
+    font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
+    color: #e6e9f0; text-transform: uppercase;
+  }
+
   .frame {
     position: absolute; left: 10px; right: 10px; top: 44px; height: 146px;
     border-radius: 26px;
     background:
-      radial-gradient(520px 140px at 50% 0%, rgba(154, 114, 255, 0.24), transparent 72%),
-      linear-gradient(180deg, rgba(24, 12, 44, 0.96) 0%, rgba(11, 6, 22, 0.98) 100%);
-    border: 1.5px solid rgba(176, 146, 245, 0.42);
+      radial-gradient(540px 140px at 50% 0%, rgba(185, 196, 218, 0.14), transparent 72%),
+      linear-gradient(180deg, rgba(18, 20, 26, 0.96) 0%, rgba(8, 9, 13, 0.98) 100%);
+    border: 1.5px solid rgba(182, 190, 208, 0.32);
     box-shadow:
-      0 12px 32px rgba(4, 2, 10, 0.72),
-      inset 0 1px 0 rgba(235, 222, 255, 0.22);
+      0 12px 32px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(235, 240, 250, 0.16);
   }
   .frame::before {
     content: ""; position: absolute; inset: 6px; border-radius: 20px;
-    border: 1px solid rgba(152, 122, 224, 0.22); pointer-events: none;
+    border: 1px solid rgba(165, 174, 194, 0.16); pointer-events: none;
   }
 
   .sweep {
     position: absolute; top: 44px; left: 26px; width: 240px; height: 2px; z-index: 3;
-    background: linear-gradient(90deg, transparent, #eadfff, #a97bff, transparent);
+    background: linear-gradient(90deg, transparent, #f1f4fa, #9ea8bd, transparent);
     animation: sweep 5.5s linear infinite;
   }
   @keyframes sweep {
@@ -39,7 +58,7 @@
 
   .main-row {
     position: absolute; left: 10px; right: 10px; top: 44px; height: 84px;
-    display: flex; align-items: center; z-index: 2; color: #e8e0f7;
+    display: flex; align-items: center; z-index: 2; color: #e4e7ee;
   }
   .wing {
     flex: 1 1 0; display: flex; align-items: center; justify-content: space-evenly;
@@ -48,9 +67,9 @@
   .info { display: flex; flex-direction: column; align-items: center; white-space: nowrap; min-width: 0; }
   .label {
     font-size: 12px; font-weight: 700; letter-spacing: 5px;
-    color: #9e88cf; margin-bottom: 3px; text-transform: uppercase;
+    color: #9aa3b5; margin-bottom: 3px; text-transform: uppercase;
   }
-  .value { font-size: 27px; font-weight: 700; letter-spacing: 1px; color: #f3eeff; }
+  .value { font-size: 27px; font-weight: 700; letter-spacing: 1px; color: #f4f6fa; }
   #timer, #likeNum { font-variant-numeric: tabular-nums; }
   .value.swap { animation: swapPop .35s ease-out; }
   @keyframes swapPop {
@@ -64,14 +83,14 @@
 
   .div {
     width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg);
-    background: linear-gradient(135deg, #e2d5ff, #7c5cc4); flex: 0 0 auto; opacity: .85;
+    background: linear-gradient(135deg, #e8ecf5, #6f7788); flex: 0 0 auto; opacity: .85;
   }
 
   .medal { flex: 0 0 210px; position: relative; height: 84px; }
   .glow {
     position: absolute; left: 50%; top: -58px; width: 158px; height: 158px; margin-left: -79px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(154, 114, 255, 0.34), rgba(105, 68, 198, 0.08) 55%, transparent 72%);
+    background: radial-gradient(circle, rgba(196, 206, 226, 0.22), rgba(110, 118, 136, 0.06) 55%, transparent 72%);
     animation: pulse 3.2s ease-in-out infinite;
   }
   @keyframes pulse {
@@ -80,43 +99,43 @@
   .ring {
     position: absolute; left: 50%; top: -44px; width: 124px; height: 124px; margin-left: -62px;
     border-radius: 50%; padding: 4px;
-    background: conic-gradient(from 25deg, #331d5c, #efe7ff, #744fd4, #251247, #b99ef5, #4d2f8a, #331d5c);
-    box-shadow: 0 0 20px rgba(145, 108, 240, 0.48), 0 8px 18px rgba(0, 0, 0, 0.65);
+    background: conic-gradient(from 25deg, #242832, #eef2f8, #7b8499, #161820, #c8d0e0, #484f5e, #242832);
+    box-shadow: 0 0 20px rgba(170, 180, 200, 0.28), 0 8px 18px rgba(0, 0, 0, 0.75);
   }
   .ring img {
     width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
-    filter: brightness(1.08) contrast(1.04); background: #0b0613;
+    filter: brightness(1.06) contrast(1.04); background: #0c0e14;
   }
   .name {
     position: absolute; left: 0; right: 0; top: 48px; text-align: center;
     font-family: "G"; font-style: italic; font-size: 38px; line-height: 1; letter-spacing: 2px;
-    color: #efe8ff;
-    text-shadow: 0 3px 0 #16092b, 0 0 14px rgba(155, 118, 245, 0.65);
+    color: #f3f5fa;
+    text-shadow: 0 3px 0 #090a0e, 0 0 14px rgba(185, 196, 218, 0.35);
   }
 
   .msg-row {
     position: absolute; left: 42px; right: 42px; top: 134px; height: 42px;
     display: flex; align-items: center; overflow: hidden; z-index: 2; border-radius: 12px;
-    background: linear-gradient(90deg, transparent, rgba(126, 74, 224, 0.24) 16%, rgba(126, 74, 224, 0.24) 84%, transparent);
-    border-top: 1px solid rgba(182, 152, 248, 0.26);
-    border-bottom: 1px solid rgba(182, 152, 248, 0.26);
+    background: linear-gradient(90deg, transparent, rgba(130, 140, 162, 0.16) 16%, rgba(130, 140, 162, 0.16) 84%, transparent);
+    border-top: 1px solid rgba(190, 198, 216, 0.2);
+    border-bottom: 1px solid rgba(190, 198, 216, 0.2);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
             mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
   .track {
     display: flex; align-items: center; width: max-content; white-space: nowrap;
-    font-size: 20px; font-weight: 600; color: #dfd4f5;
+    font-size: 20px; font-weight: 600; color: #dfe4ee;
     animation: move 40s linear infinite; will-change: transform;
   }
   .track > span { margin: 0 24px; direction: rtl; unicode-bidi: isolate; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
   .track > span.acc { direction: ltr; display: inline-flex; align-items: center; }
-  .sep { width: 13px; height: 13px; fill: #7f61c2; flex: 0 0 auto; }
-  .sep .in { fill: #efe7ff; }
-  .ic { width: 22px; height: 22px; margin-right: 10px; fill: #b8a0eb; }
+  .sep { width: 13px; height: 13px; fill: #8c95a8; flex: 0 0 auto; }
+  .sep .in { fill: #f2f5fb; }
+  .ic { width: 22px; height: 22px; margin-right: 10px; fill: #bcc4d6; }
   .muted { opacity: .68; margin-right: 8px; }
   .hl {
     font-weight: 800; color: #ffffff; padding: 1px 6px;
-    background: linear-gradient(90deg, #563699, #7e59cc); border-radius: 6px;
+    background: linear-gradient(90deg, #3c4252, #5b647a); border-radius: 6px;
   }
   @keyframes move {
     from { transform: translate3d(-50%, 0, 0); }
@@ -133,6 +152,7 @@
 </defs></svg>
 
 <div id="stage">
+  <div class="top-badge"><span class="age-pill">18+</span><span class="warn-text">FUCK BLOOD</span></div>
   <div class="frame"></div>
   <div class="sweep"></div>
   <div class="main-row">
@@ -143,7 +163,7 @@
     </div>
     <div class="medal">
       <div class="glow"></div>
-      <div class="ring"><img src="logo.png" alt=""></div>
+      <div class="ring"><img src="اللوجو/logo.png" alt=""></div>
       <div class="name">BRG</div>
     </div>
     <div class="wing">
@@ -152,12 +172,12 @@
   </div>
   <div class="msg-row"><div class="track">
     <span>حياكم الله في البث — <span class="hl">لا تنسون اللايك والفولو</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
-    <span>الدعم والطلبات عبر التذكرة — <span class="hl">حياكم الله</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
-    <span class="acc"><svg class="ic tt"><use href="#i-tt"/></svg><span class="muted">TikTok</span>@qxmb</span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
+    <span>رابط الدعم بالبايو — <span class="hl">حياكم الله</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
+    <span class="acc"><svg class="ic tt"><use href="#i-tt"/></svg><span class="muted">TikTok</span>BRG</span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
   </div></div>
 </div>
 
-<script>window.BAR = {"port": 8799, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261206235426", "key": "brg"};
+<script>window.BAR = {"port": 8799, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261207083305", "key": "brg"};
 /* bar-engine.js - the shared engine of every live bar. Do NOT edit it per client.
    build.py inlines it into bar.html, so the bar stays one self-contained file.
 
