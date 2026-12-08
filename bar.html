@@ -205,26 +205,9 @@
   <div class="top-badge"><span class="age-pill">18+</span><span class="warn-text">FAKE BLOOD</span></div>
 </div>
 
-<script>window.BAR = {"port": 8798, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261208002232", "key": "brg"};
-/* bar-engine.js - the shared engine of every live bar. Do NOT edit it per client.
-   build.py inlines it into bar.html, so the bar stays one self-contained file.
-
-   What the skin (bar.template.html) must have:
-     #stage        the design box; its CSS width/height = the design size (e.g. 1040 x 196)
-     #timer        live time
-     #game         game name
-     #goalLabel    "GOAL" -> "LIKE"
-     #goalValue    goal text -> heart + live likes (heart = <span class="heart">, colour it in CSS)
-   Optional:
-     .track        every moving strip (the messages placeholder goes inside one). Animate it in CSS with
-                   @keyframes move { from {transform:translate3d(-50%,0,0)} to {transform:translate3d(0,0,0)} }
-     [data-fit]    a row whose .value texts shrink when a long game name does not fit
-                   (data-fit-max / data-fit-min = font sizes, default 25 / 15)
-     .swap / .beat classes are added on game change / new likes, animate them in CSS if you want.
-   Handled here, never in the skin: keep-alive video, auto-reload, ticker, timer, likes, game, fit.
-*/
+<script>window.BAR = {"port": 8798, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261208142200", "key": "brg"};
 (function () {
-  const C = window.BAR;                     // {port, topic, goal, build, key} written by build.py
+  const C = window.BAR;
   const $ = (id) => document.getElementById(id);
 
   // keep-alive: LIVE Studio's browser slows CSS animations while the PC is idle unless a video plays
@@ -343,14 +326,7 @@
     if (!text) { try { text = await fromRelay(); } catch (e) { } }
     setGame(text);
   }
-
-  // auto-reload when build.py writes a new bar-version.txt (LIVE Studio never reloads by itself)
-  setInterval(async () => {
-    try {
-      const r = await fetch('bar-version.txt', { cache: 'no-store' });
-      if (r.ok) { const v = (await r.text()).trim(); if (v && v !== C.build) location.reload(); }
-    } catch (e) { }
-  }, 5000);
+  update(); setInterval(update, 2000);
 
   // scale the design box into whatever size the source is, centred
   const stage = $('stage'), W = stage.offsetWidth, H = stage.offsetHeight;
