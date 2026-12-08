@@ -9,29 +9,57 @@
   @font-face { font-family: "B"; src: local("Bahnschrift"), url(fonts/bahnschrift.ttf); font-weight: 300 700; }
   * { box-sizing: border-box; font-family: "B", "Segoe UI", Tahoma, Arial, sans-serif; }
   html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: transparent; }
-  #stage { position: absolute; left: 0; top: 0; width: 1040px; height: 196px; }
+  #stage { position: absolute; left: 0; top: 0; width: 1040px; height: 222px; }
 
   .top-badge {
-    position: absolute; left: 18px; top: 6px; z-index: 4;
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 4px 12px; border-radius: 999px;
-    background: linear-gradient(90deg, rgba(22, 24, 30, 0.96), rgba(11, 12, 16, 0.98));
-    border: 1px solid rgba(190, 198, 214, 0.34);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
-    direction: ltr; user-select: none;
+    position: absolute; left: 50%; top: 150px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 6px 18px 6px 8px; border-radius: 999px;
+    background: linear-gradient(90deg, rgba(26, 28, 36, 0.98), rgba(11, 12, 16, 0.99));
+    border: 1px solid rgba(215, 224, 242, 0.42);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), 0 0 14px rgba(156, 43, 56, 0.24);
+    transform: translateX(-50%) scale(1.25); transform-origin: top center;
+    animation: badgePulse 2.8s ease-in-out infinite;
+    direction: ltr; user-select: none; white-space: nowrap;
+  }
+  .top-badge::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #ff5a6e; box-shadow: 0 0 8px #ff5a6e;
+    animation: dotBlink 1.6s ease-in-out infinite;
   }
   .age-pill {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.5px;
-    color: #fff; background: #9c2b38;
-    padding: 1px 7px; border-radius: 999px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.5px;
+    color: #fff; background: linear-gradient(180deg, #b83343, #8c212e);
+    padding: 2px 9px; border-radius: 999px;
+    box-shadow: 0 0 10px rgba(184, 51, 67, 0.45);
+    animation: pillPulse 2.8s ease-in-out infinite;
   }
   .warn-text {
-    font-size: 12px; font-weight: 800; letter-spacing: 1.5px;
-    color: #e6e9f0; text-transform: uppercase;
+    font-size: 13px; font-weight: 800; letter-spacing: 1.6px;
+    color: #f0f3f9; text-transform: uppercase;
+  }
+
+  @keyframes badgePulse {
+    0%, 100% {
+      border-color: rgba(215, 224, 242, 0.38);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.85), 0 0 12px rgba(156, 43, 56, 0.22);
+    }
+    50% {
+      border-color: rgba(245, 110, 126, 0.72);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.9), 0 0 22px rgba(184, 51, 67, 0.48);
+    }
+  }
+  @keyframes pillPulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.22); }
+  }
+  @keyframes dotBlink {
+    0%, 100% { opacity: 0.35; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
   }
 
   .frame {
-    position: absolute; left: 10px; right: 10px; top: 44px; height: 146px;
+    position: absolute; left: 10px; right: 10px; top: 6px; height: 146px;
     border-radius: 26px;
     background:
       radial-gradient(540px 140px at 50% 0%, rgba(185, 196, 218, 0.14), transparent 72%),
@@ -47,7 +75,7 @@
   }
 
   .sweep {
-    position: absolute; top: 44px; left: 26px; width: 240px; height: 2px; z-index: 3;
+    position: absolute; top: 6px; left: 26px; width: 240px; height: 2px; z-index: 3;
     background: linear-gradient(90deg, transparent, #f1f4fa, #9ea8bd, transparent);
     animation: sweep 5.5s linear infinite;
   }
@@ -57,7 +85,7 @@
   }
 
   .main-row {
-    position: absolute; left: 10px; right: 10px; top: 44px; height: 84px;
+    position: absolute; left: 10px; right: 10px; top: 6px; height: 84px;
     display: flex; align-items: center; z-index: 2; color: #e4e7ee;
   }
   .wing {
@@ -114,7 +142,7 @@
   }
 
   .msg-row {
-    position: absolute; left: 42px; right: 42px; top: 134px; height: 42px;
+    position: absolute; left: 42px; right: 42px; top: 96px; height: 42px;
     display: flex; align-items: center; overflow: hidden; z-index: 2; border-radius: 12px;
     background: linear-gradient(90deg, transparent, rgba(130, 140, 162, 0.16) 16%, rgba(130, 140, 162, 0.16) 84%, transparent);
     border-top: 1px solid rgba(190, 198, 216, 0.2);
@@ -147,12 +175,11 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-tt" viewBox="0 0 448 512"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></symbol>
   <symbol id="i-dc" viewBox="0 0 640 512"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></symbol>
-  <symbol id="i-ig" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c19.6-7.8 34.7-22.9 42.6-42.6 11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c19.6-7.8 34.7-22.9 42.6-42.6 11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></symbol>
   <symbol id="i-sc" viewBox="0 0 512 512"><path d="M510.846 392.673c-5.211 12.157-27.239 21.089-67.36 27.318-2.064 2.786-3.775 14.686-6.507 23.956-1.625 5.566-5.623 8.869-12.128 8.869l-.297-.005c-9.395 0-19.203-4.323-38.852-4.323-26.521 0-35.662 6.043-56.254 20.588-21.832 15.438-42.771 28.764-74.027 27.399-31.646 2.334-58.025-16.908-72.871-27.404-20.714-14.643-29.828-20.582-56.241-20.582-18.864 0-30.736 4.72-38.852 4.72-8.073 0-11.213-4.922-12.422-9.040-2.703-9.189-4.404-21.263-6.523-24.13-20.679-3.209-67.31-11.344-68.498-32.15a10.627 10.627 0 0 1 8.877-11.069c69.583-11.455 100.924-82.901 102.227-85.934.074-.176.155-.344.237-.515 3.713-7.537 4.544-13.849 2.463-18.753-5.05-11.896-26.872-16.164-36.053-19.796-23.715-9.366-27.015-20.128-25.612-27.504 2.437-12.836 21.725-20.735 33.002-15.453 8.919 4.181 16.843 6.297 23.547 6.297 5.022 0 8.212-1.204 9.96-2.171-2.043-35.936-7.101-87.29 5.687-115.969C158.122 21.304 229.705 15.42 250.826 15.42c.944 0 9.141-.089 10.11-.089 52.148 0 102.254 26.78 126.723 81.643 12.777 28.65 7.749 79.792 5.695 116.009 1.582.872 4.357 1.942 8.599 2.139 6.397-.286 13.815-2.389 22.069-6.257 6.085-2.846 14.406-2.461 20.48.058l.029.01c9.476 3.385 15.439 10.215 15.589 17.87.184 9.747-8.522 18.165-25.878 25.018-2.118.835-4.694 1.655-7.434 2.525-9.797 3.106-24.6 7.805-28.616 17.271-2.079 4.904-1.256 11.211 2.46 18.748.087.168.166.342.239.515 1.301 3.03 32.615 74.46 102.23 85.934 6.427 1.058 11.163 7.877 7.725 15.859z"/></symbol>
 </defs></svg>
 
 <div id="stage">
-  <div class="top-badge"><span class="age-pill">18+</span><span class="warn-text">FUCK BLOOD</span></div>
   <div class="frame"></div>
   <div class="sweep"></div>
   <div class="main-row">
@@ -163,7 +190,7 @@
     </div>
     <div class="medal">
       <div class="glow"></div>
-      <div class="ring"><img src="logo.png" alt=""></div>
+      <div class="ring"><img src="اللوجو/logo.png" alt=""></div>
       <div class="name">BRG</div>
     </div>
     <div class="wing">
@@ -175,9 +202,10 @@
     <span>رابط الدعم بالبايو — <span class="hl">حياكم الله</span></span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
     <span class="acc"><svg class="ic tt"><use href="#i-tt"/></svg><span class="muted">TikTok</span>BRG</span><svg class="sep" viewBox="-10 -10 20 20"><path d="M0,-10 L10,0 L0,10 L-10,0 Z"/><path class="in" d="M0,-4 L4,0 L0,4 L-4,0 Z"/></svg>
   </div></div>
+  <div class="top-badge"><span class="age-pill">18+</span><span class="warn-text">FAKE BLOOD</span></div>
 </div>
 
-<script>window.BAR = {"port": 8799, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261207083305", "key": "brg"};
+<script>window.BAR = {"port": 8798, "topic": "live-bar-brg", "goal": "100K LIKE", "build": "20261208002232", "key": "brg"};
 /* bar-engine.js - the shared engine of every live bar. Do NOT edit it per client.
    build.py inlines it into bar.html, so the bar stays one self-contained file.
 
